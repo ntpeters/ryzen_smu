@@ -1172,6 +1172,14 @@ u32 smu_update_pmtable_size(u32 version) {
     // the stapm/fast/slow floats at offsets 0x0/0x8/0x10 read them back.
     case 0x64010C:
     case 0x64020C:
+    // 0x64020E is the Ryzen AI Max+ PRO 495 (SMU v100.129.0). The size is carried
+    // over from 0x64020C. On hardware, the stapm/fast/slow limits at offsets
+    // 0x0/0x8/0x10 read back as plausible values (120/160/140 W). The firmware is
+    // reported to return a larger total (0x1048), but pm_table is a plain sysfs
+    // attribute and must fit in one page, so only the leading part is exposed.
+    // Field offsets are not identical to 0x64020C: TDC and EDC are reported to sit
+    // 8 bytes later.
+    case 0x64020E:
       g_smu.pm_dram_map_size = 0xE50;
       break;
     default:
